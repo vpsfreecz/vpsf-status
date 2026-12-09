@@ -17,7 +17,7 @@ buildGoModule {
     if vpsadminGoClientSource != null then
       "sha256-N6vS4SGVeWkBc23/z8zT1Hbz+MC7BvOsjqJkw+bXcgI="
     else
-      "sha256-TIFLqBKASOkGNKU21/e7oyE/2peHLa1uh0/EL+8i4sQ=";
+      "sha256-NaQCy6gTYydKE3+c0jx8nYpv0laDGkB50xv61qRlLzo=";
 
   postPatch = lib.optionalString (vpsadminGoClientSource != null) ''
     cp -a ${vpsadminGoClientSource} ../vpsadmin-go-client
