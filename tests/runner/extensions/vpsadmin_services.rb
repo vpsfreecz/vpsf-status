@@ -9,14 +9,26 @@ class VpsadminServicesMachine < OsVm::NixosMachine
     deadline = Time.now + timeout
 
     loop do
-      raise OsVm::TimeoutError, 'Timed out waiting for vpsAdmin API' if Time.now >= deadline
+      remaining = deadline - Time.now
+      raise OsVm::TimeoutError, 'Timed out waiting for vpsAdmin API' if remaining <= 0
 
       _, output = wait_until_succeeds(
-        'curl --silent --fail-with-body http://api.vpsadmin.test/',
-        timeout: [1, (deadline - Time.now).ceil].max
+        'curl --silent --fail-with-body --request OPTIONS --header "Accept: application/json" ' \
+        "'http://api.vpsadmin.test/?describe=versions'",
+        timeout: remaining.ceil
       )
 
-      return true if output.include?('API description')
+      begin
+        description = JSON.parse(output)
+      rescue JSON::ParserError
+        description = nil
+      end
+
+      response = description.is_a?(Hash) ? description['response'] : nil
+      versions = response.is_a?(Hash) ? response['versions'] : nil
+      default = response.is_a?(Hash) ? response['default'] : nil
+      return true if description.is_a?(Hash) && description['status'] == true &&
+                     versions.is_a?(Array) && default.is_a?(String) && !default.empty? && versions.include?(default)
 
       sleep 1
     end
