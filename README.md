@@ -7,6 +7,9 @@ Build with make:
 make
 ```
 
+The flake provides packages and development shells for x86-64 Linux, ARM64
+Linux, and Apple silicon Macs. All use the Nixpkgs version selected by vpsAdminOS.
+
 ## Git hooks
 Inside `nix develop`, install the pre-commit hook with:
 ```bash
