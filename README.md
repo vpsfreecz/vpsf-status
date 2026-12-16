@@ -45,12 +45,15 @@ controls and supported browser behavior.
 ## Automated flake updates
 
 The `update-dependencies.yml` workflow updates the resolved nixpkgs input using
-a separately pinned confctl CI tool. It requires ancestry preservation across the changed
-lock graph and stops publication on rejection or unavailable evidence. It
-checks the final lock against a saved baseline after hooks and checks, then
-uses an ordinary non-force push. If the target branch advances, rerun from its
-new baseline instead of rebasing the old lock update. The CI tool does not
-become a runtime flake input.
+a separately pinned confctl CI tool. If the proposed revision is an ancestor
+of the current pin and the guard finds no other failure, the flake step keeps
+the current lock and produces no flake commit. The workflow can still update
+Go dependencies. Divergence, other guard failures and unavailable ancestry
+evidence stop the update. Before its ordinary non-force push, the workflow
+runs a strict guard comparison between the original lock and the committed
+result. The comparison rejects a final lock that points to an earlier revision.
+If the target branch advances, rerun from its new baseline instead of rebasing
+the old lock update. The CI tool does not become a runtime flake input.
 
 The workflow saves confctl's Git mirrors in `~/.cache/confctl` even when an
 update is rejected. Every update checks ancestry, whether the cache was
