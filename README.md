@@ -51,7 +51,7 @@ the current lock and produces no flake commit. The workflow can still update
 Go dependencies. Divergence, other guard failures and unavailable ancestry
 evidence stop the update. Before its ordinary non-force push, the workflow
 runs a strict guard comparison between the original lock and the committed
-result. The comparison rejects a final lock that points to an earlier revision.
+result. The comparison rejects a final lock that moves `nixpkgs` backwards.
 If the target branch advances, rerun from its new baseline instead of rebasing
 the old lock update. The CI tool does not become a runtime flake input.
 
@@ -59,4 +59,4 @@ The workflow saves confctl's Git mirrors in `~/.cache/confctl` even when an
 update is rejected. Every update checks ancestry, whether the cache was
 restored or freshly cloned.
 
-See the [shared guard contract](https://github.com/vpsfreecz/confctl/blob/404450cc62dbdf13a6ab99de7e9d7f4ba15332ad/docs/flake-inputs.md#guarded-automated-updates) for supported sources and failure behavior.
+See the [shared guard contract](https://github.com/vpsfreecz/confctl/blob/3684ea7746b3d5c930d6c2fad25336230b88be56/docs/flake-inputs.md#guarded-automated-updates) for supported sources and failure behavior.
