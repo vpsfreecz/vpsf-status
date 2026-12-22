@@ -27,7 +27,7 @@ jobs:
           ref: ${{ github.event.repository.default_branch }}
 
       - name: Install Nix
-        uses: cachix/install-nix-action@31.11.3
+        uses: cachix/install-nix-action@v32.1.1
 
       - name: Restore confctl cache
         uses: actions/cache/restore@v6
